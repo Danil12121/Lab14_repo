@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TaxiParkMobile.Pages.EditPage"
+             Title="Редактирование">
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="15">
+            <Label Text="ФИО" />
+            <Entry x:Name="EntryName" Placeholder="Иванов Иван" />
+
+            <Label Text="Телефон" />
+            <Entry x:Name="EntryPhone" Keyboard="Telephone" />
+
+            <Label Text="Лицензия" />
+            <Entry x:Name="EntryLicense" />
+
+            <Label Text="Зарплата" />
+            <Entry x:Name="EntrySalary" Keyboard="Numeric" />
+
+            <Label Text="Дата найма" />
+            <DatePicker x:Name="PickerDate" />
+
+            <Label Text="Статус (0=Avail, 1=Trip, 2=Off)" />
+            <Entry x:Name="EntryStatus" Keyboard="Numeric" Placeholder="0" />
+
+            <Button Text="Сохранить" Clicked="OnSaveClicked" BackgroundColor="#FF070807" TextColor="White"/>
+            <Button Text="Отмена" Clicked="OnCancelClicked" BackgroundColor="#FF130C0C" TextColor="White"/>
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

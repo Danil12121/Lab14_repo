@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TaxiParkMobile.Pages.ListPage"
+             Title="Водители" BackgroundColor="#FFEEEAEB">
+
+    <Grid RowDefinitions="*, Auto" Padding="10">
+        <CollectionView x:Name="DriversCollection" 
+                        SelectionMode="Single" 
+                        SelectionChanged="OnSelectionChanged"
+                        Grid.Row="0">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,5" Padding="10" BorderColor="Gray" BackgroundColor="White">
+                        <StackLayout>
+                            <Label Text="{Binding FullName}" FontSize="18" FontAttributes="Bold" TextColor="Black"/>
+                            <Label Text="{Binding PhoneNumber}" TextColor="Gray"/>
+                        </StackLayout>
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnDeleteTapped" NumberOfTapsRequired="2"/>
+                            <TapGestureRecognizer Tapped="OnEditTapped" NumberOfTapsRequired="1"/>
+                        </Frame.GestureRecognizers>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.EmptyView>
+                <Label Text="Загрузка данных..." HorizontalOptions="Center" VerticalOptions="Center" TextColor="Black"/>
+            </CollectionView.EmptyView>
+        </CollectionView>
+
+        <Button Text="Добавить водителя" 
+                Clicked="OnAddClicked" 
+                Grid.Row="1" 
+                Margin="0,10,0,0"
+                BackgroundColor="#FFDCDCE4" 
+                TextColor="#FF030303"/>
+    </Grid>
+
+    
+</ContentPage>
